@@ -1,12 +1,14 @@
-import {Component} from '@angular/core';
+import {ApplicationConfig, Component, provideAppInitializer} from '@angular/core';
 import { Injectable } from '@angular/core';
 
 import {bootstrapApplication} from '@angular/platform-browser';
-import data from '../src/assets/resumename.json';
+// import data from '../public/Resume/resumename.json';
 import {marked, Renderer} from 'marked';
 import { compileClassDebugInfo } from '@angular/compiler';
 import { Title } from '@angular/platform-browser';
-
+import jsPDF from 'jspdf';
+import { Observable } from 'rxjs';
+import { appConfig } from './app/app.config';
 
 @Component({
   selector: 'app-header',
@@ -82,7 +84,15 @@ export class Header{}
   `
 })
 export class ProjectsNavBar{
-  projects = data.projects.slice(0, 10)
+
+  data : any
+  projects : any[]
+
+  constructor(readonly dataService: DataService) {
+    this.data = this.dataService.resumedata
+    this.projects = this.data.projects.slice(0, 10)
+  }
+
   prefixes = ["Open Source: ", "Prototype: "]
 
   stripLabels(s : string): string {
@@ -102,7 +112,7 @@ export class ProjectsNavBar{
   <td class="print-only" style="width: 125%;">
     <div class="print-only" >
       <h1>Caspian Tyler</h1>
-      <h2>Game Developer</h2>
+      <h2>{{data.info.label}}</h2>
       <p>
         <ul style="display: inline;">
           <li >
@@ -132,12 +142,7 @@ export class ProjectsNavBar{
     <div class="AboutMeDiv">
       <h2 style="margin-bottom: 0px;">Summary</h2>
         <p style="margin-top: 0px;">
-          I am a game developer with a passion for problem solving and working
-          with computers. I’ve released three games in Unity and Godot using C#,
-          including multiplayer, 2D puzzle, and arcade style games. I have also
-          developed a media converter to enable the user to watch videos in
-          vanilla Minecraft. Some of my favorite games are Jedi: Survivor, Portal,
-          and Redout 2.
+          {{data.info.brief}}
         </p>
       </div>
       
@@ -157,7 +162,12 @@ export class ProjectsNavBar{
 })
 export class AboutMe{
 
-  skillsets = data.skills.sets
+  data : any
+  skillsets : any[]
+  constructor(readonly dataService: DataService) {
+    this.data = this.dataService.resumedata
+    this.skillsets = this.data.skills.sets
+  }
 
   createKeywords(keywords : string[]): string {
     let s : string = ""
@@ -199,7 +209,12 @@ export class AboutMe{
   `,
 })
 export class Employment{
-  employment = data.employment.history
+  employment : any[]
+  data : any
+    constructor(readonly dataService: DataService) {
+      this.data = this.dataService.resumedata
+      this.employment = this.data.employment.history
+    }
 
  createDate(s: string, e?: string): string {
     let out: string = ""
@@ -209,13 +224,9 @@ export class Employment{
 
     out = month + "/" + year
     if (e != null && e != undefined) {
-      console.log(e)
       let end: Date = new Date(e)  // ✅ Create end Date object
-      console.log(end)
       const endYear = end.getFullYear();  // ✅ Use end date
-      console.log(endYear)
       const endMonth = (end.getMonth() + 1).toString().padStart(2, '0');  // ✅ Use end date
-        console.log(endMonth)
         if (endYear == year && endMonth == month) {
             return out
         }
@@ -285,7 +296,14 @@ export class Employment{
   `,
 })
 export class Projects {
-  projects = data.projects
+  data : any
+  projects : any[]
+
+  constructor(readonly dataService: DataService) {
+    this.data = this.dataService.resumedata
+    this.projects = this.data.projects
+  
+  }
 
   createKeywords(keywords : string[]): string {
     let s : string = ""
@@ -388,6 +406,25 @@ export class PrintButton{
 
   return `CaspianTylerResume_${year}-${month}-${day}.pdf`;
 }
+  async downloadResume2(){
+    const doc = new jsPDF();
+  const element = document.getElementById('app-root');
+  
+if (!element) {
+    console.error('Resume element not found');
+    return;
+  }
+
+  await doc.html(element, {
+    callback: function (doc) {
+      doc.save('Resume/resume.pdf');
+    },
+    x: 10,
+    y: 10,
+    width: 190, // PDF width in mm (A4 is 210mm wide, with margins)
+    windowWidth: 800 // Width of the HTML element
+  });
+  }
 
   downloadResume(){
     const link = document.createElement('a');
@@ -413,6 +450,7 @@ export class PrintButton{
   selector: 'app-root',
   imports: [Header, ProjectsNavBar, AboutMe, Employment, Projects, PrintButton, Footer],
   template: `
+  <div id="app-root">
     <app-header/>
     <proj-nav-bar/>
     <div class="centerOnPage">
@@ -422,11 +460,37 @@ export class PrintButton{
     </div>
     <app-print-button class="no-print"/>
     <app-footer class="no-print"></app-footer>
+</div>
   `,
 })
 export class Page {}
 
+@Injectable({
+  providedIn: 'root'
+})
+export class DataService {
+  
+  private initialized: boolean = false;
+  
+  public resumedata: any;
+  
+  async initialize() {
+    console.log('Initializing EventService...');
+    if (this.initialized) {
+      console.log('EventService already initialized');
+      return;
+    }
+      
+    const data = await fetch(`./Resume/resumename.json`);
+    if (!data.ok) {
+      console.error(`Failed to load: ${data.statusText}`);
+      return;
+    }
+    const json = await data.json();
+    this.resumedata = json;
+    this.initialized = true;
+  }
+}
 
 
-
-bootstrapApplication(Page);
+bootstrapApplication(Page, appConfig);

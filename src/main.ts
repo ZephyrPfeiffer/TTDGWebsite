@@ -1,14 +1,21 @@
-import {ApplicationConfig, Component, provideAppInitializer} from '@angular/core';
+import { ApplicationConfig, Component, provideAppInitializer } from '@angular/core';
 import { Injectable } from '@angular/core';
 
-import {bootstrapApplication} from '@angular/platform-browser';
+import { bootstrapApplication } from '@angular/platform-browser';
 // import data from '../public/Resume/resumename.json';
-import {marked, Renderer} from 'marked';
+import { marked, Renderer } from 'marked';
 import { compileClassDebugInfo } from '@angular/compiler';
 import { Title } from '@angular/platform-browser';
 import jsPDF from 'jspdf';
 import { Observable } from 'rxjs';
 import { appConfig } from './app/app.config';
+import { BehaviorSubject } from 'rxjs';
+
+export enum ResumeType  {
+  GameDesigner = "GameDesigner",
+  GameDeveloper = "GameDeveloper",
+  SoftwareEngineer = "SoftwareEngineer",
+}
 
 @Component({
   selector: 'app-header',
@@ -61,7 +68,7 @@ import { appConfig } from './app/app.config';
   </div>
   `
 })
-export class Header{}
+export class Header { }
 
 @Component({
   selector: 'proj-nav-bar',
@@ -83,21 +90,25 @@ export class Header{}
     </div>
   `
 })
-export class ProjectsNavBar{
+export class ProjectsNavBar {
 
-  data : any
-  projects : any[]
+  data: any
+  projects: any[]
 
   constructor(readonly dataService: DataService) {
     this.data = this.dataService.resumedata
     this.projects = this.data.projects.slice(0, 10)
+    this.dataService.resumeData$.subscribe(data => {
+    this.data = data;
+    });
+
   }
 
   prefixes = ["Open Source: ", "Prototype: "]
 
-  stripLabels(s : string): string {
+  stripLabels(s: string): string {
     this.prefixes.forEach(prefix => {
-      if(s.startsWith(prefix)){
+      if (s.startsWith(prefix)) {
         s = s.slice(prefix.length)
       }
     });
@@ -138,7 +149,32 @@ export class ProjectsNavBar{
     </div>
   </td>
 
+  <div class="no-print" style="margin-bottom: 1em;">
+
+
+
+</div>
   <td>
+    <div class="no-print" style="display:flex; justify-content: center;">
+      <ul class="horizontalList" style="display: flex;
+    gap: 16px; 
+    align-items: center;">
+        <label class="ResumeRadioButtons" >
+          <input type="radio" name="choice" value="b" checked (change)="service.switchResume(ResumeType.GameDesigner)">
+          Game Designer
+        </label>
+
+        <label class="ResumeRadioButtons" >
+          <input type="radio" name="choice" value="b" (change)="service.switchResume(ResumeType.GameDeveloper)">
+          Game Developer
+        </label>
+        <label class="ResumeRadioButtons" >
+          <input type="radio" name="choice" value="b" (change)="service.switchResume(ResumeType.SoftwareEngineer)">
+          Software Engineer
+        </label>
+      </ul>  
+
+    </div>
     <div class="AboutMeDiv">
       <h2 style="margin-bottom: 0px;">Summary</h2>
         <p style="margin-top: 0px;">
@@ -160,22 +196,30 @@ export class ProjectsNavBar{
     </td>
 </table>  `
 })
-export class AboutMe{
+export class AboutMe {
 
-  data : any
-  skillsets : any[]
+  data: any
+  skillsets: any[]
+  service: DataService
+  ResumeType = ResumeType
+  
   constructor(readonly dataService: DataService) {
     this.data = this.dataService.resumedata
     this.skillsets = this.data.skills.sets
+    this.service = dataService
+      this.dataService.resumeData$.subscribe(data => {
+    this.data = data;
+    });
+
   }
 
-  createKeywords(keywords : string[]): string {
-    let s : string = ""
+  createKeywords(keywords: string[]): string {
+    let s: string = ""
 
-    for(let i = 0; i < keywords.length; i++){
+    for (let i = 0; i < keywords.length; i++) {
       s += keywords[i]
-      if(i < keywords.length-1){
-        s+=", "
+      if (i < keywords.length - 1) {
+        s += ", "
       }
 
     }
@@ -208,15 +252,19 @@ export class AboutMe{
   </div>
   `,
 })
-export class Employment{
-  employment : any[]
-  data : any
-    constructor(readonly dataService: DataService) {
-      this.data = this.dataService.resumedata
-      this.employment = this.data.employment.history
-    }
+export class Employment {
+  employment: any[]
+  data: any
+  constructor(readonly dataService: DataService) {
+    this.data = this.dataService.resumedata
+    this.employment = this.data.employment.history
+      this.dataService.resumeData$.subscribe(data => {
+    this.data = data;
+    });
 
- createDate(s: string, e?: string): string {
+  }
+
+  createDate(s: string, e?: string): string {
     let out: string = ""
     let start: Date = new Date(s)
     const year = start.getFullYear();
@@ -227,21 +275,21 @@ export class Employment{
       let end: Date = new Date(e)  // ✅ Create end Date object
       const endYear = end.getFullYear();  // ✅ Use end date
       const endMonth = (end.getMonth() + 1).toString().padStart(2, '0');  // ✅ Use end date
-        if (endYear == year && endMonth == month) {
-            return out
-        }
+      if (endYear == year && endMonth == month) {
+        return out
+      }
 
-        out += " - " + endMonth + "/" + endYear
+      out += " - " + endMonth + "/" + endYear
     } else {
-        out += " - present"
+      out += " - present"
     }
 
     return out
-}
+  }
 
 
   fixHtml(s: string | Promise<string>): string {
-    if(s instanceof Promise){
+    if (s instanceof Promise) {
       s.then(value => {
         return this.fixHtml(value)
       })
@@ -256,9 +304,9 @@ export class Employment{
   }
 
   parseMarkdown(s: string) {
-    if(s.includes(" - ")) {
+    if (s.includes(" - ")) {
       return this.fixHtml(marked.parse(s))
-      
+
     } else {
       return this.fixHtml(marked.parseInline(s))
     }
@@ -266,7 +314,7 @@ export class Employment{
 }
 
 @Component({
-  selector:'app-projects',
+  selector: 'app-projects',
   template: `
   <div>
       <h2>Projects</h2>
@@ -296,48 +344,52 @@ export class Employment{
   `,
 })
 export class Projects {
-  data : any
-  projects : any[]
+  data: any
+  projects: any[]
 
   constructor(readonly dataService: DataService) {
     this.data = this.dataService.resumedata
     this.projects = this.data.projects
-  
+      this.dataService.resumeData$.subscribe(data => {
+    this.data = data;
+    });
+
+
   }
 
-  createKeywords(keywords : string[]): string {
-    let s : string = ""
+  createKeywords(keywords: string[]): string {
+    let s: string = ""
 
-    for(let i = 0; i < keywords.length; i++){
+    for (let i = 0; i < keywords.length; i++) {
       s += keywords[i]
-      if(i < keywords.length-1){
-        s+=", "
+      if (i < keywords.length - 1) {
+        s += ", "
       }
 
     }
     return s
   }
 
-  createDate(s : string, e? : string): string {
-    let out : string = ""
-    let start : Date = new Date(s)
+  createDate(s: string, e?: string): string {
+    let out: string = ""
+    let start: Date = new Date(s)
 
-      const year = start.getFullYear();
-      const month = (start.getMonth() + 1).toString().padStart(2, '0');
-    out = month +"/"+year
-    
+    const year = start.getFullYear();
+    const month = (start.getMonth() + 1).toString().padStart(2, '0');
+    out = month + "/" + year
 
-    if(e != null){
-            
+
+    if (e != null) {
+
       const endYear = start.getFullYear();
       const endMonth = (start.getMonth() + 1).toString().padStart(2, '0');
-      if(endYear == year && endMonth == month){
+      if (endYear == year && endMonth == month) {
         return out
       }
 
-      out += " - " + endMonth +"/"+ endYear
+      out += " - " + endMonth + "/" + endYear
     }
-    else{
+    else {
       out += " - present"
     }
 
@@ -345,7 +397,7 @@ export class Projects {
   }
 
   fixHtml(s: string | Promise<string>): string {
-    if(s instanceof Promise){
+    if (s instanceof Promise) {
       s.then(value => {
         return this.fixHtml(value)
       })
@@ -360,9 +412,9 @@ export class Projects {
   }
 
   parseMarkdown(s: string) {
-    if(s.includes(" - ")) {
+    if (s.includes(" - ")) {
       return this.fixHtml(marked.parse(s))
-      
+
     } else {
       return this.fixHtml(marked.parseInline(s))
     }
@@ -382,7 +434,7 @@ export class Projects {
 </div>
 `
 })
-export class Footer{}
+export class Footer { }
 
 @Component({
   selector: 'app-print-button',
@@ -393,56 +445,60 @@ export class Footer{}
   </div>
 `
 })
-export class PrintButton{
-  constructor(private titleService: Title) {}
+export class PrintButton {
+  service: DataService
 
- resumeName(): string {
-  const now = new Date();
+  constructor(private titleService: Title, private dataService: DataService) { 
+  this.service = dataService
+  }
 
-  // Format date as YYYY-MM-DD
-  const year = now.getFullYear();
-  const month = (now.getMonth() + 1).toString().padStart(2, '0');
-  const day = now.getDate().toString().padStart(2, '0');
+  resumeName(): string {
+    const now = new Date();
 
-  return `CaspianTylerResume_${year}-${month}-${day}.pdf`;
-}
-  async downloadResume2(){
+    // Format date as YYYY-MM-DD
+    const year = now.getFullYear();
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const day = now.getDate().toString().padStart(2, '0');
+
+    return `CaspianTylerResume_${this.service.currentResume}_${year}-${month}-${day}.pdf`;
+  }
+  async downloadResume2() {
     const doc = new jsPDF();
-  const element = document.getElementById('app-root');
-  
-if (!element) {
-    console.error('Resume element not found');
-    return;
+    const element = document.getElementById('app-root');
+
+    if (!element) {
+      console.error('Resume element not found');
+      return;
+    }
+
+    await doc.html(element, {
+      callback: function (doc) {
+        doc.save('Resume/resume.pdf');
+      },
+      x: 10,
+      y: 10,
+      width: 190, // PDF width in mm (A4 is 210mm wide, with margins)
+      windowWidth: 800 // Width of the HTML element
+    });
   }
 
-  await doc.html(element, {
-    callback: function (doc) {
-      doc.save('Resume/resume.pdf');
-    },
-    x: 10,
-    y: 10,
-    width: 190, // PDF width in mm (A4 is 210mm wide, with margins)
-    windowWidth: 800 // Width of the HTML element
-  });
-  }
-
-  downloadResume(){
+  downloadResume() {
     const link = document.createElement('a');
     link.setAttribute('target', '_blank');
-    link.setAttribute('href', `/Resume/CaspianTylerResume.pdf`);
+    link.setAttribute('href', this.service.getCurrentResumePath());
     link.setAttribute('download', this.resumeName());
     document.body.appendChild(link);
     link.click();
     link.remove();
-  }  
-  
+  }
+
   printPage() {
     let prevName = this.titleService.getTitle()
     this.titleService.setTitle(this.resumeName())
     window.print();
     this.titleService.setTitle(prevName)
-  
-}
+
+  }
 }
 
 
@@ -463,32 +519,56 @@ if (!element) {
 </div>
   `,
 })
-export class Page {}
+export class Page { }
 
 @Injectable({
   providedIn: 'root'
 })
 export class DataService {
-  
-  private initialized: boolean = false;
-  
+
+  private resumeDataSubject = new BehaviorSubject<any>(null);
+  public resumeData$ = this.resumeDataSubject.asObservable();
+
   public resumedata: any;
-  
+
+  currentResume: ResumeType = ResumeType.GameDesigner
+
+
   async initialize() {
-    console.log('Initializing EventService...');
-    if (this.initialized) {
-      console.log('EventService already initialized');
-      return;
-    }
-      
-    const data = await fetch(`./Resume/resumename.json`);
+    var data = await fetch(this.getResumeJsonPath(this.currentResume));
     if (!data.ok) {
-      console.error(`Failed to load: ${data.statusText}`);
-      return;
+      console.error(`Failed to load: ${data.statusText}. Trying default resume.`);
+      data = await fetch("./Resume/GameDesigner.json");
+      if (!data.ok) {
+        console.error(`Failed to load default resume: ${data.statusText}. Cannot initialize EventService.`);
+        return;
+      }
     }
     const json = await data.json();
     this.resumedata = json;
-    this.initialized = true;
+    this.resumeDataSubject.next(json); 
+
+  }
+
+  public getResumeJsonPath(resumeType: ResumeType): string {
+    switch (resumeType) {
+      case ResumeType.GameDesigner:
+        return "./Resume/GameDesigner.json"
+      case ResumeType.GameDeveloper:
+        return "./Resume/GameDeveloper.json"
+      case ResumeType.SoftwareEngineer:
+        return "./Resume/SoftwareEngineer.json"
+    }
+    return "./Resume/GameDesigner.json"
+  }
+
+  public getCurrentResumePath(): string {
+    return this.getResumeJsonPath(this.currentResume).split(".json")[0] + ".pdf"
+  }
+
+  public switchResume(resumeType: ResumeType) {
+    this.currentResume = resumeType
+    this.initialize()
   }
 }
 

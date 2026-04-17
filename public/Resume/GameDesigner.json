@@ -6,7 +6,7 @@
   },
   "info": {
     "label": "Game Designer",
-    "brief": "I am a game designer with a passion for problem solving and working with computers. I've released six games in Unity and Godot using C# and GDScript, including multiplayer, 2D puzzle, and arcade style games. I have also developed a media converter to enable the user to watch videos in vanilla Minecraft. Some of my favorite games are Jedi: Survivor, Portal, and Redout 2.",
+    "brief": "I've designed and released six video games, including multiplayer, 2D puzzle, and arcade style games. I also have experience in physical game design, including card, board, and TTRPG games. When I'm not making or playing games, I compete on an international level as an Irish dancer.",
     "image": ""
   },
   "contact": {
@@ -41,9 +41,9 @@
       {
         "employer": "Two Robots Studios",
         "url": "https://tworobots.com/",
-        "position": "Generalist",
+        "position": "Generalist Contractor",
         "summary": "Assist in balancing, testing, and implementing UI for Two Robots Unleashed, Two Robots Studios flagship title.",
-        "start": "2025-8-1",
+        "start": "2025-08-01",
         "keywords": [
           "Tester",
           "Game Design",
@@ -64,10 +64,10 @@
       },
       {
         "employer": "Tread the Dawn Games",
-        "url": "https://github.com/TreadTheDawnGames",
+        "url": "https://treadthedawngames.itch.io",
         "position": "Game Developer",
-        "summary": "Designed and developed games systems using Godot and Unity.",
-        "start": "2023-8-1",
+        "summary": "Designed and developed game systems using Godot and Unity.",
+        "start": "2023-08-01",
         "keywords": [
           "Game Design",
           "Godot",
@@ -92,15 +92,15 @@
       "media": [],
       "role": "Creator, Game Designer, Systems Programmer",
       "summary": "Originally created in 96 hours, collaborated with two other developer/designers to create an arcade physics game about looping planets to gain as many points as you can using GDScript, Godot, and Open Source Art assets.",
-      "start": "2025-8-1",
-      "end": "2025-8-1",
+      "start": "2025-08-01",
+      "end": "2025-08-01",
       "description": "An entry to GMTK Game Jam 2024: Built to Scale.",
       "highlights": [
-        "Designed the gameplay loop: pull back and launch mechanics with boosts to let you boost out of orbit to the next planet",
-        "Scored top 16% in 'Enjoyment'",
+        "Scored top 16% in \"Enjoyment\"",
         "Implemented Shaders",
         "Provided post-jam updates to polish",
-        "Optimized/refactored collaborators' code"
+        "Optimized/refactored collaborators' code",
+        "Designed the gameplay loop: pull back and launch mechanics with boosts to let you boost out of orbit to the next planet"
       ],
       "keywords": [
         "Godot",
@@ -119,12 +119,13 @@
       "summary": "Originally created in 96 hours, collaborated with one other developer/designer to create a deck building, tower construction arcade game for GMTK Game Jam 2024: Built to Scale using C# and Godot.",
       "description": "An entry to GMTK Game Jam 2024: Built to Scale.",
       "highlights": [
-        "Designed the gameplay loop: play cards to spawn object, which you place down to climb up, ans visit shops to get more cards to spawn objects.",
+        "Implemented all card-related gameplay systems including card creation, deck management, and shop mechanics.",
+        "Collaborated to design the gameplay loop: play cards to spawn objects, which you place down to climb up, and visit shops to get more cards to spawn objects.",
         "Ranked in top 50% of 7,597 entries.",
         "Created a launcher for easy updates."
       ],
-      "start": "2024-8-1",
-      "end": "2024-8-1",
+      "start": "2024-08-01",
+      "end": "2024-08-01",
       "keywords": [
         "Godot",
         "Game Jam",
@@ -133,41 +134,83 @@
       ]
     },
     {
+      "title": "Wizard Battle of Chicki-Chicki Ruin - Board Game",
+      "category": "Personal Project",
+      "url": "https://docs.google.com/document/d/1OHusqXvYJMoF0D8Tzvdh5cI5vCmoRoxDEP5eO74ztd8/",
+      "media": [],
+      "start": "2026-02-15",
+      "role": "Lead Game Designer",
+      "summary": "Took inspiration from a user on Discord to create a PVP board game where you craft spells to dominate the battlefield.",
+      "highlights": [
+        "Leveraged a prototype to see if the game was worth pursuing further development.",
+        "Designed a spell creation system where players combine spell component cards to create and buff spells with different effects and uses.",
+        "Used existing knowledge of game design to create a fun and engaging gameplay loop with unique mechanics.",
+        "Made use of playtesting and feedback to iterate on the design and create a more fun and balanced game."
+      ],
+      "keywords": [
+        "Game Design",
+        "Prototyping",
+        "Playtesting",
+        "Card Games",
+        "Board Games"
+      ]
+    },
+    {
+      "title": "Armada - Card Game",
+      "category": "Personal Project",
+      "url": "https://docs.google.com/document/d/1KoqHl0R5GXLtshdd-rQUTTTqatl6_mWGDnGxXaPi2DE/edit?tab=t.0",
+      "media": [],
+      "start": "2025-07-20",
+      "role": "Lead Game Designer",
+      "summary": "A short card game where you race to capture the enemy's ships by playing cards greater than the exposed card.",
+      "highlights": [
+        "Based on a game I made up to be played with a standard deck of cards, I created a prototype to see if the game was fun and worth pursuing further development.",
+        "Collaborated with a friend to create a more engaging gameplay loop and interesting card effects through playtesting and feedback."
+      ],
+      "keywords": [
+        "Game Design",
+        "Prototyping",
+        "Playtesting",
+        "Card Games"
+      ]
+    },
+    {
+      "title": "Godot Anti Grav Racer",
+      "category": "Personal Project",
+      "url": "https://github.com/TreadTheDawnGames/godotagr",
+      "media": [],
+      "start": "2026-03-15",
+      "role": "Lead Game Designer, Systems Programmer",
+      "summary": "A GDScript translation of an existing open source anti-grav racer engine and extended gameplay by taking inspiration from Redout 2 and Wipeout.",
+      "highlights": [
+        "Utilized the Godot engine to create a 3D anti-grav racer prototype.",
+        "Leveraged the Asset Library to make a dynamic track editor which allows the developer to create tracks by editing a Path3D node, which is used to generate a track mesh.",
+        "Implemented a system to make placing checkpoints easy for the developer by using the same Path3D node to place them along the track.",
+        "Added gameplay features such as weapons, health, boost pad, and targeting systems."
+      ],
+      "keywords": [
+        "Godot",
+        "GDScript",
+        "Game Design",
+        "3D Games"
+      ]
+    },
+    {
       "title": "The Cordova Expedition",
       "category": "Game Jam Entry",
       "url": "https://treadthedawnexplorations.itch.io/the-cordova-expedition",
       "repo": "https://github.com/TreadTheDawnGames/GodotWildJam81-TheCordovaExpedition",
       "media": [],
-      "start": "2025-5-1",
-      "end": "2025-5-1",
+      "start": "2025-05-01",
+      "end": "2025-05-01",
       "role": "Creator, Game Designer, Systems Programmer",
       "summary": "Originally created in 9 days, collaborated with four other developer/designers/artists to create an arcade shoot-em-up sidescroller inspired by FTL using GDScript, Godot.",
       "description": "An entry to Godot Wild Jam #81: Expedition.",
       "highlights": [
+        "Implemented gameplay systems such as ship construction and combat.",
         "Designed the gameplay loop: sidescroll shooter while dodging asteroids and shooting pirates, then visit the shipyard (which I also programmed) to build your ship bigger so you can shoot more pirates.",
-        "Created a tilemap based system for ship construction",
-        "Made procedural level system using map system created by another developer"
-      ],
-      "keywords": [
-        "Godot",
-        "Game Jam",
-        "GDScript"
-      ]
-    },
-    {
-      "title": "Audio Maze",
-      "category": "Game Jam Entry",
-      "url": "https://treadthedawnexplorations.itch.io/audio-maze",
-      "media": [],
-      "role": "Sole Creator",
-      "start": "2025-6-1",
-      "end": "2025-6-1",
-      "summary": "Originally created in 4 hours, created an echolocation simulator using GDScript, Godot.",
-      "description": "An entry to Godot Wild Jam #82: Unseen.",
-      "highlights": [
-        "Designed a game you can play with just your ears (and fingers)",
-        "3D Audio",
-        "Time crunch"
+        "Created a tilemap-based system for ship construction",
+        "Made a procedural level system using map system created by another developer"
       ],
       "keywords": [
         "Godot",
@@ -181,10 +224,9 @@
       "url": "https://github.com/TreadTheDawnGames/RogueSouls",
       "media": [],
       "role": "Sole Creator",
-      "start": "2024-11-1",
-      "end": "2024-11-1",
+      "start": "2024-11-01",
+      "end": "2024-11-01",
       "summary": "Built on past experience in C# and Godot to create a prototype of a moddable, fixed-perspective, run-based dungeon crawler.",
-      "description": "",
       "highlights": [
         "Wrote design documents for a full project including a gameplay loop focused on control rebinding, player customization, and procedural generation.",
         "Created data-driven Actions to allow for many different behaviors with a tweak of a few variables."
@@ -200,17 +242,38 @@
       "url": "https://github.com/TreadTheDawnGames/ScoundrelCardGame",
       "media": [],
       "role": "Sole Creator",
-      "start": "2025-3-1",
-      "end": "2025-8-1",
+      "start": "2025-03-01",
+      "end": "2025-08-01",
       "summary": "A Balatro-inspired game based on the solitaire card game, Scoundrel.",
       "highlights": [
-        "Translated C# card system made for Babel or Bacon into GDScript.",
-        "Expanded said card system to include callbacks for ease of use in other projects.",
-        "Ended up scrapping because I tried to make a point rather than make a fun game."
+        "Translated C# card system made for Babel or Bacon to GDScript.",
+        "Expanded card system to include callbacks for ease of use in other projects.",
+        "Achieved the technical goals of the project; scrapped when the gameplay loop proved unfun."
       ],
       "keywords": [
         "C#",
         "Godot"
+      ]
+    },
+    {
+      "title": "Audio Maze",
+      "category": "Game Jam Entry",
+      "url": "https://treadthedawnexplorations.itch.io/audio-maze",
+      "media": [],
+      "role": "Sole Creator",
+      "start": "2025-06-01",
+      "end": "2025-06-01",
+      "summary": "Originally created in 4 hours, created an echolocation simulator using GDScript, Godot.",
+      "description": "An entry to Godot Wild Jam #82: Unseen.",
+      "highlights": [
+        "Implemented a system to use 3D audio to simulate echolocation.",
+        "Designed a game you can play with just your ears (and fingers).",
+        "Took a time crunch challenge and created a successful prototype in 4 hours."
+      ],
+      "keywords": [
+        "Godot",
+        "Game Jam",
+        "GDScript"
       ]
     },
     {
@@ -219,10 +282,10 @@
       "url": "https://github.com/coolnether123/ChronosPointer",
       "media": [],
       "role": "Creator, Maintainer",
-      "start": "2025-1-1",
+      "start": "2025-01-01",
       "summary": "A mod to enhance the schedule panel with dynamic time indicators for improved colony management and time tracking.",
       "highlights": [
-        "20,000+ current users/subscribers.",
+        "30,000+ current users/subscribers.",
         "Implemented mod settings.",
         "Ensured compatibility with official DLC and major update 1.6."
       ],
@@ -237,7 +300,7 @@
       "url": "https://github.com/coolnether123/XenoPreview",
       "media": [],
       "role": "Maintainer",
-      "start": "2025-7-1",
+      "start": "2025-07-01",
       "summary": "A mod which shows a preview of your custom Xenotypes as you create them.",
       "highlights": [
         "Refactored the preview window to spawn in a way that works better within the RimWorld codebase.",
@@ -251,17 +314,75 @@
       ]
     },
     {
+      "title": "Open Source: Pawn Editor - RimWorld Mod",
+      "category": "Personal Project",
+      "url": "https://github.com/ISOR3X/pawn-editor/",
+      "media": [],
+      "role": "Contributor",
+      "start": "2025-01-01",
+      "end": "2025-01-01",
+      "summary": "Added Random Faction options when selecting a pawn's faction, each appearing when its context is relevant.",
+      "highlights": [
+        "Added functionality to select a random faction for a pawn based on various filters.",
+        "Fixed a bug where the UI wasn't updating when a starting item was deleted.",
+        "Made Starting Items visible on faction items screen.",
+        "Assisted in ensuring compatibility to 1.6."
+      ],
+      "keywords": [
+        "C#",
+        "Reading source code"
+      ]
+    },
+    {
+      "title": "Open Source: PR to Zetrith’s Multiplayer - RimWorld Mod",
+      "category": "Personal Project",
+      "url": "https://github.com/rwmt/Multiplayer/pull/688",
+      "media": [],
+      "role": "Contributor",
+      "start": "2025-09-01",
+      "end": "2025-09-01",
+      "summary": "Utilized RimWorld and Zetrith’s Multiplayer's modding APIs to create a window that shows current known issues to the user the first time they open the Server Explorer.",
+      "highlights": [
+        "Supports multiple languages.",
+        "Has a \"never show again\" button for better user experience.",
+        "Allows any number of known issues to be displayed."
+      ],
+      "keywords": [
+        "C#",
+        "Reading source code"
+      ]
+    },
+    {
+      "title": "Prototype: Rimguistics - RimWorld Mod",
+      "category": "Personal Project",
+      "url": "https://github.com/TreadTheDawnGames/Rimguistics",
+      "media": [],
+      "start": "2025-02-01",
+      "end": "2025-02-01",
+      "role": "Creator",
+      "summary": "A RimWorld mod to add languages to pawns' interactions.",
+      "highlights": [
+        "Utilized Harmony to create systems which interrupt pawns' interactions, making them fail unless they share a language.",
+        "Created custom-named languages utilizing RimWorld's API.",
+        "Made gameplay changes by disabling pawns' ability to trade unless they share a language."
+      ],
+      "keywords": [
+        "C#",
+        "Reading source code"
+      ]
+    },
+    {
       "title": "V2MC (Video to Minecraft Datapack)",
       "category": "Personal Project",
       "url": "https://github.com/treadthedawngames/v2mc",
       "media": [],
       "role": "Sole Creator",
-      "start": "2025-10-1",
-      "end": "2025-3-1",
-      "summary": "A tool which converts videos to the resources required to watch it in Minecraft 1.20.4. It is multiplayer friendly so you can watch with friends! Made with WinForms and C#.",
-      "description": "A Library with a Command Line utility and WinForms app using C#, FFMpeg/FFprobe, ImageMagick, and a blueprint of a Minecraft datapack to convert video files to resources allowing it to be watched as a movie in multiplayer Minecraft without mods.",
+      "start": "2024-10-01",
+      "end": "2025-03-01",
+      "summary": "A Library with a Command Line utility and WinForms app using C#, FFmpeg/FFprobe, ImageMagick, and a blueprint of a Minecraft datapack to convert video files to the resources required to allow it to be watched as a movie in multiplayer Minecraft without mods.",
       "highlights": [
-        "Utilized FFMpeg/FFprobe and ImageMagick libraries to show a preview of output.",
+        "Programmed the entirety of the API and utilized it to create a Command Line utility and WinForms app.",
+        "Utilized FFmpeg/FFprobe and ImageMagick libraries to show a preview of output.",
         "Audio in game automatically resyncs to video if server lag causes a desync.",
         "Used the I/O file system to automatically install the output to the proper place in the Minecraft directories."
       ],
@@ -276,61 +397,22 @@
       ]
     },
     {
-      "title": "Open Source: Pawn Editor - RimWorld Mod",
-      "category": "Personal Project",
-      "url": "https://github.com/ISOR3X/pawn-editor/pull/114",
+      "title": "Tread The Dawn Games Website",
+      "category": "Portfolio",
+      "url": "https://treadthedawn.games/",
       "media": [],
-      "role": "Contributor",
-      "start": "2025-1-1",
-      "end": "2025-1-1",
-      "summary": "Added Random Faction options when selecting a pawn's faction, each appearing when its context is relevant.",
+      "start": "2025-09-22",
+      "role": "Creator, Web Developer",
+      "summary": "Built with Angular for the purpose of showcasing my resume (and making it easy for me to update and download my own resume).",
       "highlights": [
-        "Added functionality to select a random faction for a pawn based on various filters.",
-        "Fixed a bug where the UI wasn't updating when a starting item was deleted.",
-        "Made Starting Items visible on faction items screen.",
-        "Assisted in ensuring compatibility to 1.6."
+        "Designed and developed a custom website to showcase my resume and portfolio.",
+        "Implemented a system to easily update and download my resume based on JSON data.",
+        "Utilized Angular to create a responsive design which can update dynamically."
       ],
       "keywords": [
-        "C#",
-        "Reading source code"
-      ]
-    },
-    {
-      "title": "Open Source: Zetrith’s Multiplayer - RimWorld Mod",
-      "category": "Personal Project",
-      "url": "https://github.com/rwmt/Multiplayer/pull/688",
-      "media": [],
-      "role": "Contributor",
-      "start": "2025-9-1",
-      "end": "2025-9-1",
-      "summary": "Added a window that shows current known issues to the user the first time they open the Server Explorer.",
-      "highlights": [
-        "Multi-language support.",
-        "Never show again button.",
-        "Allows an arbitrary number of known issues."
-      ],
-      "keywords": [
-        "C#",
-        "Reading source code"
-      ]
-    },
-    {
-      "title": "Prototype: Rimguistics - RimWorld Mod",
-      "category": "Personal Project",
-      "url": "https://github.com/TreadTheDawnGames/Rimguistics",
-      "media": [],
-      "start": "2025-2-1",
-      "end": "2025-2-1",
-      "role": "Creator",
-      "summary": "A RimWorld mod to add languages to pawn's interactions.",
-      "highlights": [
-        "Utilized Harmony to create a system which interrupts pawns' interactions, making them fail unless they share a language.",
-        "Created custom-named languages using built-in RimWorld logic.",
-        "Made pawns unable to trade unless they share a language."
-      ],
-      "keywords": [
-        "C#",
-        "Reading source code"
+        "Angular",
+        "Web Development",
+        "TypeScript"
       ]
     }
   ],
@@ -343,8 +425,8 @@
           "C#",
           "GDScript",
           "Git/GitFlow",
-          "FFMpeg",
-          "FFMprobe",
+          "FFmpeg",
+          "FFprobe",
           "WinForms"
         ]
       },
@@ -365,60 +447,18 @@
   },
   "recognition": [
     {
-      "flavor": "dance",
+      "flavor": "Irish Dance",
       "from": "An Coimisiún le Rincí Gaelacha (The Irish Dance Commission)",
-      "title": "5x World Qualified Irish Dancer",
-      "event": "CLRG Southern Region Oireachtas, CLRG North American Irish Dancd Championship",
-      "summary": "NAIDC 8th (2023), 7th (2025); SRO 3rd (2021), 3rd (2022), 3rd (2023)"
+      "title": "12th Place in Senior Men's CLRG Irish Dance",
+      "event": "CLRG Southern Region Oireachtas, CLRG North American Irish Dance Championship, Oireachtas Rince na Cruinne (World Irish Dance Championship), Oireachtas Rince na hÉireann (All Ireland Irish Dance Championship)",
+      "summary": "NAIDC 8th (2023), 7th (2025); SRO 3rd (2021), 3rd (2022), 3rd (2023); Worlds 12th (2026); All Irelands 9th (2026)"
     }
   ],
-  "references": [
-    {
-      "name": "Patty Darrah",
-      "category": "professional",
-      "role": "Dance Instructor",
-      "private": true,
-      "summary": "Contact information available on request.",
-      "contact": [
-        {
-          "flavor": "cell",
-          "value": "314-452-9257"
-        }
-      ]
-    }
-  ],
+  "references": [],
   "languages": [
     {
       "language": "English",
       "level": "native"
-    },
-    {
-      "language": "C#",
-      "level": "intermediate"
-    },
-    {
-      "language": "GDScript",
-      "level": "intermediate"
-    }
-  ],
-  "interests": [
-    {
-      "name": "RimWorld Modding",
-      "summary": "I love creating mods with a buddy of mine. We've made two together so far!",
-      "keywords": [
-        "GitHub",
-        "Collaboration",
-        "Decompiling Source Code"
-      ]
-    },
-    {
-      "name": "Irish Dance",
-      "summary": "Irish Dance is how I stay fit. Not only is it healthy, it's fun!",
-      "keywords": [
-        "Hard Work",
-        "Commitment",
-        "Cut 2 3"
-      ]
     }
   ]
 }

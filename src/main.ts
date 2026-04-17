@@ -98,9 +98,6 @@ export class ProjectsNavBar {
   constructor(readonly dataService: DataService) {
     this.data = this.dataService.resumedata
     this.projects = this.data.projects.slice(0, 10)
-    this.dataService.resumeData$.subscribe(data => {
-    this.data = data;
-    });
 
   }
 
@@ -207,8 +204,9 @@ export class AboutMe {
     this.data = this.dataService.resumedata
     this.skillsets = this.data.skills.sets
     this.service = dataService
-      this.dataService.resumeData$.subscribe(data => {
+    this.service.resumeData$.subscribe(data => {
     this.data = data;
+    this.skillsets = this.data.skills.sets
     });
 
   }
@@ -260,6 +258,7 @@ export class Employment {
     this.employment = this.data.employment.history
       this.dataService.resumeData$.subscribe(data => {
     this.data = data;
+    this.employment = this.data.employment.history
     });
 
   }
@@ -267,14 +266,14 @@ export class Employment {
   createDate(s: string, e?: string): string {
     let out: string = ""
     let start: Date = new Date(s)
-    const year = start.getFullYear();
-    const month = (start.getMonth() + 1).toString().padStart(2, '0');
+    const year = start.getFullYear().toString();
+    const month = (start.getMonth() + 1).toString().padStart(2, '0').toString();
 
     out = month + "/" + year
     if (e != null && e != undefined) {
       let end: Date = new Date(e)  // ✅ Create end Date object
-      const endYear = end.getFullYear();  // ✅ Use end date
-      const endMonth = (end.getMonth() + 1).toString().padStart(2, '0');  // ✅ Use end date
+      const endYear = end.getFullYear().toString();  // ✅ Use end date
+      const endMonth = (end.getMonth() + 1).toString().padStart(2, '0').toString();  // ✅ Use end date
       if (endYear == year && endMonth == month) {
         return out
       }
@@ -350,8 +349,9 @@ export class Projects {
   constructor(readonly dataService: DataService) {
     this.data = this.dataService.resumedata
     this.projects = this.data.projects
-      this.dataService.resumeData$.subscribe(data => {
+    this.dataService.resumeData$.subscribe(data => {
     this.data = data;
+    this.projects = this.data.projects
     });
 
 

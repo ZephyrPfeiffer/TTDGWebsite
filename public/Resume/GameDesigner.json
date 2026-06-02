@@ -56,11 +56,8 @@
           "GDScript"
         ],
         "highlights": [
-          "Provide ongoing feedback on all aspects of the game as part of the core game design team.",
-          "Collaborate with the Lead Game Designer to design and test faction abilities.",
-          "Provide suggestions for game feel improvements and UI enhancements.",
-          "Collaborate with the lead artist and programmer to ensure tasks are completed effectively.",
-          "Work in the Godot engine to complete development tasks as assigned by the Product Owner."
+          "Generated solutions to improve almost every aspect of the game, including game design, game feel, UI, and art",
+          "Designed game-changing hero powers, introducing additional strategy to the game."
         ]
       },
       {
@@ -78,8 +75,8 @@
           "Multiplayer"
         ],
         "highlights": [
-          "[MoonSpire](https://store.steampowered.com/app/3509090/MoonSpire/): A short 2D puzzle platformer with rage-game elements.\n  - Designed a small-scope game with the core focus on using a ladder for platforming.\n  - Created levels to combine the ladder traversal mechanics with the puzzle elements.\n  - Wrote and followed a design document to guide development.\n  - Created a state machine to run enemies, an interface to create a scaleable tool system and polymorphism to make a multipurpose lock and door system for puzzles and the boss.",
-          "[Heavens Ablaze](https://treadthedawngames.github.io/): A peer to peer multiplayer physics based spaceship simulator.\n  - Developed systems to display a holographic depiction of the damage state of the pilot's ship and track enemies across their HUD.\n  - Shipped in 6 months."
+          "<a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://store.steampowered.com/app/3509090/MoonSpire/\">MoonSpire:</a>\n-  A short 2D puzzle platformer with rage-game elements.\n  - Given positive review by Streamer/YouTuber, <b>Vimlark</b> (92.7K Subscribers).  \n  - Wrote and followed a design document for a small-scope game with a core focus on ladder platforming.",
+          "<a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://treadthedawngames.github.io/\">Heavens Ablaze:</a> \n  - A peer to peer multiplayer physics based spaceship simulator.\n  - My first project with which I learned the importance of project organization and code maintainability.\n  - Shipped in 6 months."
         ]
       }
     ]
@@ -109,42 +106,35 @@
       "summary": "Originally created in 96 hours, collaborated with two other developer/designers to create an arcade physics game about looping planets to gain as many points as you can using GDScript, Godot, and Open Source Art assets.",
       "start": "2025-08-01",
       "end": "2025-08-01",
-      "description": "An entry to GMTK Game Jam 2024: Built to Scale.",
+      "description": "An entry to GMTK Game Jam 2025: Loop.",
       "highlights": [
-        "Scored top 16% in \"Enjoyment\" out of 9,500+ entries",
-        "Implemented Shaders",
-        "Provided post-jam updates to polish",
-        "Optimized/refactored collaborators' code",
-        "Designed the gameplay loop: pull back and launch mechanics with boosts to let you boost out of orbit to the next planet"
+        "Scored <b>top 16%</b> in \"Enjoyment\" out of <b>9,500+ entries.</b>",
+        "Rescued final product by removing the inefficient fancy lighting at the last minute.",
+        "Designed the pull back and launch gameplay loop with boosts enhance play time.",
+        "Provided post-jam updates to polish."
       ],
-      "keywords": [
-        "Godot",
-        "Game Jam",
-        "GMTK",
-        "GDScript"
-      ]
+      "keywords": ["Godot", "Game Jam", "GMTK", "GDScript"]
     },
     {
-      "title": "Open Source: Chronos Pointer - RimWorld Mod",
+      "title": "Grimoires (Board Game)",
       "category": "Personal Project",
-      "url": "https://github.com/coolnether123/ChronosPointer",
+      "url": "https://docs.google.com/document/d/1OHusqXvYJMoF0D8Tzvdh5cI5vCmoRoxDEP5eO74ztd8/edit?usp=sharing",
       "media": [
         {
-          "caption": "Screenshot of the schedule tab with the mod enabled.",
-          "url": "RimWorld/Chronos/Chronos1.png"
+          "caption": "Prototype components.",
+          "url": "Wizards/Components.jpg"
         }
       ],
-      "role": "Creator, Maintainer",
-      "start": "2025-01-01",
-      "summary": "A mod to enhance the schedule panel with dynamic time indicators for improved colony management and time tracking.",
+      "role": "Lead Game Designer",
+      "start": "2026-02-01",
+      "summary": "A medium weight PVP deck building game where you craft spells to dominate the battlefield.",
       "highlights": [
-        "30,000+ current users/subscribers.",
-        "Implemented mod settings.",
-        "Ensured compatibility with official DLC and major update 1.6."
+        "Designed a spell creation system where players combine spell component cards to create and buff spells with different effects and uses, focusing on player expression and wild spell combinations.",
+        "Utilized local game store to host playtesting sessions to help iterate the design to create a more fun and balanced game."
       ],
       "keywords": [
-        "C#",
-        "Reading source code"
+        "Playtesting",
+        "Physical components"
       ]
     },
 
@@ -162,10 +152,6 @@
         },
         {
           "caption": "Prototype components.",
-          "url": "Wizards/Components.jpg"
-        },
-        {
-          "caption": "Prototype components.",
           "url": "Armada/image.jpg"
         },
         {
@@ -173,7 +159,7 @@
           "url": "AGR/AGRGameplay.mp4",
           "thumbnail": "AGR/AGRThumbnail.png"
         },
-                {
+        {
           "caption": "Gameplay video.",
           "url": "Cordova/Gameplay.mp4",
           "thumbnail": "Cordova/Thumb.png"
@@ -186,28 +172,26 @@
       "role": "Creator, Game Designer, Systems Programmer",
       "summary": "Other Games of mine.",
       "highlights": [
-        "<a class=\"bi bi-link\" target=\"_blank\" href=\"https://treadthedawngames.itch.io/babel-or-bacon\"><b> Babel or Bacon</b></a> (GMTK Game Jam 2024) - Ranked in top 50% of 7,597 entries. A deck building, tower construction arcade game for GMTK Game Jam 2024: Built to Scale.",
-        "<a class=\"bi bi-link\" target=\"_blank\" href=\"https://docs.google.com/document/d/1OHusqXvYJMoF0D8Tzvdh5cI5vCmoRoxDEP5eO74ztd8/edit?usp=sharing\"><b>Grimoires</b></a> (Board Game)- A PVP deck building game where you craft spells to dominate the battlefield.",
-        "<a class=\"bi bi-link\" target=\"_blank\" href=\"https://docs.google.com/document/d/1KoqHl0R5GXLtshdd-rQUTTTqatl6_mWGDnGxXaPi2DE/edit?tab=t.0\"><b>Armada</b></a> (Card Game) - A short card game where you race to capture the enemy's ships by playing cards greater than the exposed card.",
-        "<b>Godot Anti Grav Racer</b> (Prototype) - A GDScript translation and gameplay extension of an existing open source anti-grav racing engine taking inspiration from Redout 2 and Wipeout.",
-        "<a class=\"bi bi-link\" target=\"_blank\" href=\"https://treadthedawnexplorations.itch.io/the-cordova-expedition\"><b>The Cordova Expedition</b></a> (Godot Wild Jam). Collaborated with four other developer/designers/artists to create an arcade shoot-em-up sidescroller inspired by FTL using GDScript and Godot.",
-        "<b>Dungeons and Decks</b> (Prototype): Translated C# card system made for Babel or Bacon to GDScript. Achieved the technical goals of the project; scrapped when the gameplay loop proved unfun.",
-        "<b>Rogue Souls</b> (Prototype) JSON modding test; Wrote design documents for a full project including a gameplay loop focused on control rebinding, player customization, and procedural generation.",
-        "<b>Audio Maze</b> (Godot Wild Jam). An echolocation simulator using GDScript and Godot."
-      ],
-      "keywords": [
-        "Godot",
-        "Game Jam",
-        "GMTK",
-        "C#"
-      ]
-    },
+        "<a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://treadthedawngames.itch.io/babel-or-bacon\">Babel or Bacon</a> (GMTK Game Jam 2024) - Ranked in <b>top 50%</b> of 7,500+ entries. A deck building, tower construction arcade game for GMTK Game Jam 2024: Built to Scale.",
 
+        "<a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://docs.google.com/document/d/1KoqHl0R5GXLtshdd-rQUTTTqatl6_mWGDnGxXaPi2DE/edit?tab=t.0\"><b>Armada</b></a> (Card Game) - A short card game to race to capture enemy ships.",
+        "<b>Godot Anti Grav Racer</b> (Prototype) - A GDScript translation and gameplay extension of an existing open source anti-grav racing engine taking inspiration from Redout 2 and Wipeout.",
+        "<a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://treadthedawnexplorations.itch.io/the-cordova-expedition\"><b>The Cordova Expedition</b></a> (Godot Wild Jam) - Led four other developers/designers/artists to create an arcade shoot-em-up sidescroller inspired by FTL using GDScript and Godot.",
+        "<b>Dungeons and Decks</b> (Prototype) - Translated the C# card system made for Babel or Bacon to GDScript. Achieved the technical goals of the project; scrapped when the gameplay loop proved unfun.",
+        "<b>Rogue Souls</b> (Prototype) - Wrote game design documents for a full project including a gameplay loop focused on control rebinding, player customization, and procedural generation. Implemented technical prototype which achieved its goals",
+        "<b>Audio Maze</b> (Godot Wild Jam) - An echolocation simulator using GDScript and Godot."
+      ],
+      "keywords": ["Godot", "Game Jam", "GMTK", "C#"]
+    },
     {
       "title": "RimWorld Mods",
       "category": "Personal Project",
-      "url": "https://github.com/coolnether123/ChronosPointer",
+      "url": "",
       "media": [
+        {
+          "caption": "Screenshot of the schedule tab with the mod enabled.",
+          "url": "RimWorld/Chronos/Chronos1.png"
+        },
         {
           "caption": "Screenshot of the XenoPreview window in action.",
           "url": "RimWorld/Xeno/Xeno1.png"
@@ -221,18 +205,16 @@
       "start": "2025-07-01",
       "summary": "",
       "highlights": [
-        "<b><a class=\"bi bi-link\" target=\"_blank\" href=\"https://steamcommunity.com/sharedfiles/filedetails/?id=3484461413&searchtext=xenopreview\">XenoPreview</a></b> - Created a mod which shows a preview of your custom Xenotypes as you create them. Ensured compatibility with RimWorld 1.6. ",
-        "<b><a class=\"bi bi-link\" target=\"_blank\" href=\"https://steamcommunity.com/sharedfiles/filedetails/?id=3626737803\">Better Work Tab</a></b> - Created a comprehensive overhaul of RimWorld’s labor management with other quality of life improvements and automation features. ",
-        "<b><a class=\"bi bi-link\" target=\"_blank\" href=\"https://steamcommunity.com/sharedfiles/filedetails/?id=3219801790&searchtext=pawn+editor\">Pawn Editor</a></b> - Contributed by adding Random Faction options when selecting a pawn's faction, each appearing when its context is relevant. ",
-        "<b><a class=\"bi bi-link\" target=\"_blank\" href=\"https://github.com/rwmt/Multiplayer/pull/688\">PR to Zetrith’s Multiplayer</a></b> - Submitted a pull request to Zetrith’s Multiplayer RimWorld Mod which utilizes modding APIs to create a window that shows current known issues to the user the first time they open the Server Explorer.",
+        "<b><a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://steamcommunity.com/sharedfiles/filedetails/?id=3408065390\">Chronos Pointer</a></b>, Founder - <b>32,000+</b> current users/subscribers. A mod to enhance the schedule panel with dynamic time indicators for improved colony management and time tracking.",
+        "<b><a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://steamcommunity.com/sharedfiles/filedetails/?id=3484461413\">XenoPreview</a></b>, Founder - A mod which shows a preview of your custom Xenotypes as you create them. Ensured compatibility with RimWorld 1.6. ",
+        "<b><a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://steamcommunity.com/sharedfiles/filedetails/?id=3626737803\">Better Work Tab</a></b>, Founder - A comprehensive overhaul of RimWorld’s labor management with other quality of life improvements and automation features. ",
+        "<b><a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://steamcommunity.com/sharedfiles/filedetails/?id=3408065390\">Reload Hotkeys</a></b>, Founder - A development tool to make it super easy to reload the game.",
+        "<b><a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://steamcommunity.com/sharedfiles/filedetails/?id=3219801790\">Pawn Editor</a></b>, Contributor - Contributed by adding Random Faction options when selecting a pawn's faction, each appearing when its context is relevant. ",
+        "<b><a class=\"bi bi-link LinkText\" target=\"_blank\" href=\"https://github.com/rwmt/Multiplayer/pull/688\">PR to Zetrith’s Multiplayer</a></b>, Contributor - Submitted a pull request to Zetrith’s Multiplayer RimWorld Mod which utilizes modding APIs to create a window that shows current known issues to the user the first time they open the Server Explorer.",
         "<b>Rimguistics</b> (Prototype) - A RimWorld mod to add languages to pawns' interactions."
       ],
-      "keywords": [
-        "C#",
-        "Reading source code"
-      ]
+      "keywords": ["C#", "Reading source code"]
     },
-
 
     {
       "title": "Misc. Projects",
@@ -249,13 +231,13 @@
           "url": "V2MC/V2MC1.png"
         }
       ],
-      "role": "Sole Creator",
+      "role": "Lead Designer/Developer",
       "start": "2024-10-01",
       "end": "2025-03-01",
       "summary": "Any other project that doesn't fall under games or mods",
       "highlights": [
-        "V2MC (Video to Minecraft Datapack). A Library with a Command Line utility and WinForms app using C#, FFmpeg/FFprobe, ImageMagick, and a blueprint of a Minecraft datapack to convert video files to the resources required to allow it to be watched as a movie in multiplayer Minecraft without mods.",
-        "Tread The Dawn Games Website. Built with Angular for the purpose of showcasing my resume (and making it easy for me to update and download my own resume). https://treadthedawn.games/"
+        "<b>V2MC</b> (Video to Minecraft Datapack) - A media conversion library for video files to allow it to be watched as a movie in multiplayer Minecraft without mods. Implemented library into a command line utility and WinForms app.",
+        "<b>Tread The Dawn Games Website</b> - Built with Angular for the purpose of showcasing my portfolio (and making it easy for me to update and download my own resume). https://treadthedawn.games/"
       ],
       "keywords": [
         "Vanilla",
@@ -266,8 +248,33 @@
         "C#",
         "WinForms"
       ]
+    },
+    {
+      "title": "Competitive Achievements",
+      "category": "Irish Dance",
+      "start": "2021-12-01",
+      "url": "https://teamtyler.dance",
+      "media": [
+        {
+          "caption": "Portrait",
+          "url": "IrishDance/Portrait.jpg"
+        },
+        {
+          "caption": "Showcase video",
+          "url": "IrishDance/CaspianShowcase.mp4",
+          "thumbnail": "IrishDance/thumb.png"
+        }
+      ],
+      "role": "World Qualified Irish Dancer",
+      "summary": "Irish dance has taught me, among other things, perseverance through failure; the values of hard work, respect, and teamwork; and the reward of effort.",
+      "highlights": [
+        "<b>Oireachtas Rince na Cruinne</b> (World Championship) - <b>12th</b> (2026)",
+        "<b>Oireachtas Rince na hÉireann</b> (Irish Regional Championship) - <b>9th</b> (2026)",
+        "<b>North American Irish Dance Championships</b> (National Championship)- <b>8th</b> (2023), <b>7th</b> (2025)",
+        "<b>Southern Regional Oireachtas</b> (Regional Championship) - <b>3rd</b> (2021, 2022, 2023, 2025), "
+      ],
+      "keywords": []
     }
-   
   ],
   "skills": {
     "sets": [
@@ -298,20 +305,34 @@
     ],
     "list": []
   },
-  "recognition": [
+  "navBarItems": [
     {
-      "flavor": "Irish Dance",
-      "from": "An Coimisiún le Rincí Gaelacha (The Irish Dance Commission)",
-      "title": "12th Place in Senior Men's CLRG Irish Dance",
-      "event": "CLRG Southern Region Oireachtas, CLRG North American Irish Dance Championship, Oireachtas Rince na Cruinne (World Irish Dance Championship), Oireachtas Rince na hÉireann (All Ireland Irish Dance Championship)",
-      "summary": "NAIDC 8th (2023), 7th (2025); SRO 3rd (2021), 3rd (2022), 3rd (2023); Worlds 12th (2026); All Irelands 9th (2026)"
-    }
-  ],
-  "references": [],
-  "languages": [
+      "name": "SOL",
+      "url": "https://treadthedawngames.itch.io/sol"
+    },
     {
-      "language": "English",
-      "level": "native"
+      "name": "Grimoires",
+      "url": "https://docs.google.com/document/d/1OHusqXvYJMoF0D8Tzvdh5cI5vCmoRoxDEP5eO74ztd8/edit?usp=sharing"
+    },
+    {
+      "name": "Babel or Bacon",
+      "url": "https://treadthedawngames.itch.io/babel-or-bacon"
+    },
+    {
+      "name": "V2MC (Video to Minecraft)",
+      "url": "https://treadthedawngames.itch.io/v2mc"
+    },
+    {
+      "name": "ChronosPointer",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3408065390"
+    },
+    {
+      "name": "Reload Hotkeys",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3408065390"
+    },
+    {
+      "name": "The Cordova Expedition",
+      "url": "https://treadthedawnexplorations.itch.io/the-cordova-expedition"
     }
   ]
 }

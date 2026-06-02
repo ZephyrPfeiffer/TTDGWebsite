@@ -85,12 +85,12 @@ export class Header {}
   template: `
     <div class="barThing no-print">
       <ul class="horizontalList">
-        @for (project of projects; track project) {
-          <li class="barItem">
-            <a href="{{ project.url }}" target="_blank" class="barButton">{{
-              stripLabels(project.title)
-            }}</a>
-          </li>
+        @for (item of navBar; track item) {
+            <li class="barItem">
+              <a href="{{ item.url }}" target="_blank" class="barButton">{{
+                stripLabels(item.name)
+              }}</a>
+            </li>
         }
       </ul>
     </div>
@@ -99,9 +99,12 @@ export class Header {}
 export class ProjectsNavBar {
   data: any;
   projects: any[];
+  navBar: any[];
+
 
   constructor(readonly dataService: DataService) {
     this.data = this.dataService.resumedata;
+    this.navBar = this.data.navBarItems
     this.projects = this.data.projects.slice(0, 10);
   }
 
@@ -259,8 +262,8 @@ export class AboutMe {
             <a
               href="{{ job.url }}"
               target="_blank"
-              class="ProjectTitle bi bi-link"
-              >{{ job.employer }} | {{ createDate(job.start, job.end) }}</a
+              class="ProjectTitle bi bi-link LinkText"
+              >{{ job.employer }} {{ createDate(job.start, job.end) }}</a
             >
           </h3>
 
@@ -289,13 +292,16 @@ export class Employment {
     });
   }
 
-  createDate(s: string, e?: string): string {
+  createDate(s?: string, e?: string): string {
+    if (!s || s == "") {
+      return "";
+    }
     let out: string = "";
     let start: Date = new Date(s);
     const year = start.getFullYear().toString();
     const month = (start.getMonth() + 1).toString().padStart(2, "0").toString();
 
-    out = month + "/" + year;
+    out = "| " + month + "/" + year;
     if (e != null && e != undefined) {
       let end: Date = new Date(e); // ✅ Create end Date object
       const endYear = end.getFullYear().toString(); // ✅ Use end date
@@ -347,9 +353,9 @@ export class Employment {
 
       @for (project of projects; track project) {
         <div style="break-inside: avoid;">
-          <h3 class="bi bi-link">
+          <h3 class="bi bi-link LinkText">
             <a href="{{ project.url }}" target="_blank" class="ProjectTitle"
-              >{{ project.title }} |
+              >{{ project.title }}
               {{ createDate(project.start, project.end) }}</a
             >
           </h3>
@@ -450,11 +456,10 @@ export class Employment {
             src="{{ currentMediaImage() }}"
           />
         }
-        
+
         @if (this.currProject != null && this.currProject.media.length > 1) {
           <button (click)="iterateMedia(1)">></button>
         }
-
       </div>
       <div style="text-align: center; font-style: italic; padding-top: 0.5em;">
         {{ currentMediaDescription() }}
@@ -483,6 +488,25 @@ export class Projects {
     this.currProject = project;
     this.currMedia = media;
     const dialog = document.querySelector("dialog") as HTMLDialogElement;
+
+    //Claude
+    dialog.addEventListener(
+      "click",
+      (e: MouseEvent) => {
+        //gets the rect of the dialog
+        const rect = dialog.getBoundingClientRect();
+        //compares the event (click) location to the rect bounding box
+        const clickedOutside =
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom;
+        //and if it is outside, closes the dialog
+        if (clickedOutside) this.closeDialog();
+      },
+      { once: true },
+    ); // then removes itself after the first backdrop click
+
     dialog.showModal();
     // console.log(JSON.stringify({ media }, null, 2));
     if (this.mediaIsVideo(media.url)) {
@@ -549,17 +573,23 @@ export class Projects {
     return s;
   }
 
-  createDate(s: string, e?: string): string {
+   createDate(s?: string, e?: string): string {
+    if (!s || s == "") {
+      return "";
+    }
     let out: string = "";
     let start: Date = new Date(s);
+    const year = start.getFullYear().toString();
+    const month = (start.getMonth() + 1).toString().padStart(2, "0").toString();
 
-    const year = start.getFullYear();
-    const month = (start.getMonth() + 1).toString().padStart(2, "0");
-    out = month + "/" + year;
-
-    if (e != null) {
-      const endYear = start.getFullYear();
-      const endMonth = (start.getMonth() + 1).toString().padStart(2, "0");
+    out = "| " + month + "/" + year;
+    if (e != null && e != undefined) {
+      let end: Date = new Date(e); // ✅ Create end Date object
+      const endYear = end.getFullYear().toString(); // ✅ Use end date
+      const endMonth = (end.getMonth() + 1)
+        .toString()
+        .padStart(2, "0")
+        .toString(); // ✅ Use end date
       if (endYear == year && endMonth == month) {
         return out;
       }
@@ -699,7 +729,7 @@ export class PrintButton {
       <app-header />
       <proj-nav-bar />
       <div class="centerOnPage">
-        <app-about-me style="" />
+        <app-about-me />
         <employment />
         <app-projects />
       </div>

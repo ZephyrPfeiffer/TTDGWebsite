@@ -757,7 +757,7 @@ export class PDFDocument {}
       </div>
       <app-print-button class="no-print" />
       <app-footer class="no-print"></app-footer>
-      <app-pdf-document />
+      <app-pdf-content />
     </div>
   `,
 })

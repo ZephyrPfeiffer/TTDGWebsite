@@ -714,6 +714,27 @@ export class PrintButton {
 }
 
 @Component({
+  selector: "app-pdf-content",
+  imports: [
+    ProjectsNavBar,
+    AboutMe,
+    Employment,
+    Projects,
+  ],
+  template: `
+    <div id="app-pdf-document" class="pdf-content">
+      <proj-nav-bar />
+      <div class="centerOnPage">
+        <app-about-me />
+        <employment />
+        <app-projects />
+      </div>
+    </div>
+  `,
+})
+export class PDFDocument {}
+
+@Component({
   selector: "app-root",
   imports: [
     Header,
@@ -723,6 +744,7 @@ export class PrintButton {
     Projects,
     PrintButton,
     Footer,
+    PDFDocument,
   ],
   template: `
     <div id="app-root">
@@ -735,6 +757,7 @@ export class PrintButton {
       </div>
       <app-print-button class="no-print" />
       <app-footer class="no-print"></app-footer>
+      <app-pdf-document />
     </div>
   `,
 })

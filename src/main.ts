@@ -677,7 +677,7 @@ export class PrintButton {
   }
   async downloadResume2() {
     const doc = new jsPDF();
-    const element = document.getElementById("app-root");
+    const element = document.getElementById("app-pdf-content");
 
     if (!element) {
       console.error("Resume element not found");

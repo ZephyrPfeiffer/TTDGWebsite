@@ -74,6 +74,10 @@ h2 {
   justify-self: center;
 }
 
+.pdf-content {
+  display:none;
+}
+
 .horizontalList {
   margin: 0.25em;
   padding: 0;

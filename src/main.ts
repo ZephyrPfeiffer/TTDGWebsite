@@ -732,7 +732,7 @@ export class PrintButton {
     </div>
   `,
 })
-export class PDFDocument {}
+export class PDFContent {}
 
 @Component({
   selector: "app-root",
@@ -744,7 +744,7 @@ export class PDFDocument {}
     Projects,
     PrintButton,
     Footer,
-    PDFDocument,
+    PDFContent,
   ],
   template: `
     <div id="app-root">
